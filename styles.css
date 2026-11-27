@@ -1,0 +1,2538 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Share+Tech+Mono&display=swap');
+
+:root {
+  /* ==========================================================================
+     PALETA DE COLORS: SUPER MARIO WORLD (BLANCS, VERMELLS I ACCENTS RETRO)
+     ========================================================================== */
+  --bg-page: #e0f2fe; /* Cel blau lluminós de Super Mario World */
+  --bg-surface: #ffffff; /* Blanc pur per a targetes i panells */
+  --bg-surface-elevated: #f8fafc;
+  --bg-subtle: #f1f5f9;
+  --bg-mario-grass: #4ade80; /* Gespa verda viva de nivell de Mario */
+  --bg-mario-cream: #fefce8;
+
+  /* Colors principals de Super Mario */
+  --primary: #e52521; /* Vermell Super Mario icònic */
+  --primary-hover: #ff3b30;
+  --primary-dark: #991b1b;
+  --primary-light: #fee2e2;
+  --primary-glow: rgba(229, 37, 33, 0.35);
+
+  --mario-blue: #0284c7; /* Blau capa de Mario / aigua viva */
+  --mario-blue-light: #e0f2fe;
+  --mario-cyan: #06b6d4;
+
+  --mario-green: #16a34a; /* Verd Yoshi / canonada 1-UP */
+  --mario-green-light: #dcfce7;
+  --mario-green-dark: #15803d;
+
+  --mario-yellow: #facc15; /* Groc moneda / bloc interrogant */
+  --mario-yellow-dark: #ca8a04;
+  --mario-orange: #f97316;
+
+  /* Text d'alta llegibilitat sobre fons clar */
+  --text-main: #0f172a; /* Negre pissarra nítid */
+  --text-muted: #475569;
+  --text-dim: #64748b;
+  --text-red: #dc2626;
+
+  /* Vores i Relleus Retro Arcade (Estil 16-bit SNES) */
+  --border-dark: 2.5px solid #1e293b;
+  --border-chunky: 3px solid #1e293b;
+  --border-red: 2.5px solid #e52521;
+  --border-light: 1.5px solid #cbd5e1;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+
+  /* Ombres 3D tàctils de videojoc clàssic (Arcade Drop) */
+  --shadow-retro: 0 4px 0 #1e293b;
+  --shadow-retro-lg: 0 6px 0 #1e293b;
+  --shadow-retro-red: 0 4px 0 #991b1b;
+  --shadow-retro-green: 0 4px 0 #15803d;
+  --shadow-retro-yellow: 0 4px 0 #ca8a04;
+  --shadow-retro-blue: 0 4px 0 #0369a1;
+
+  /* Cel·les del Tauler 2D */
+  --cell-tree-bg: #dcfce7;
+  --cell-tree-border: #86efac;
+  --cell-dense-bg: #bbf7d0;
+  --cell-dense-border: #22c55e;
+  --cell-heated-bg: #ffedd5;
+  --cell-heated-border: #f97316;
+  --cell-bush-bg: #fef3c7;
+  --cell-bush-border: #d97706;
+  --cell-road: #475569;
+  --cell-road-border: #334155;
+  --cell-firebreak: #e2e8f0;
+  --cell-firebreak-bg: #f8fafc;
+  --cell-river-bg: #bae6fd;
+  --cell-fire-bg: #fee2e2;
+  --cell-water-origin-bg: #e0f2fe;
+  --cell-water-saved-bg: #ccfbf1;
+  --cell-water-late-bg: #fef2f2;
+  --cell-house-bg: #f8fafc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  font-family: 'Fredoka', 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-page);
+  /* Fons de cel lluminós amb núvols i ambient Super Mario World */
+  background-image: 
+    radial-gradient(circle at 10% 15%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.95) 30px, transparent 32px),
+    radial-gradient(circle at 12% 13%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.95) 24px, transparent 26px),
+    radial-gradient(circle at 85% 20%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.9) 36px, transparent 38px),
+    radial-gradient(circle at 88% 18%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.9) 28px, transparent 30px),
+    linear-gradient(180deg, #60a5fa 0%, #93c5fd 35%, #e0f2fe 75%, #ffffff 100%);
+  background-attachment: fixed;
+  color: var(--text-main);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   CAPÇALERA PRINCIPAL: BANNER SUPER MARIO WORLD (VERMELL I BLANC)
+   ========================================================================== */
+.app-header {
+  background: linear-gradient(180deg, #e52521 0%, #cc1d19 100%);
+  border-bottom: 4px solid #1e293b;
+  color: #ffffff;
+  padding: 0.75rem 1.4rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: 0 4px 14px rgba(229, 37, 33, 0.35);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.brand-icon {
+  font-size: 2.2rem;
+  background: #ffffff;
+  border: 3px solid #1e293b;
+  box-shadow: 0 3px 0 #1e293b;
+  border-radius: var(--radius-md);
+  padding: 0.15rem 0.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-3deg);
+  animation: coinBounce 2.5s infinite ease-in-out;
+}
+
+@keyframes coinBounce {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-3px) rotate(3deg); }
+}
+
+.brand h1 {
+  margin: 0;
+  font-family: 'Fredoka', cursive, sans-serif;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.04em;
+  text-shadow: 2px 2px 0 #991b1b, 3px 3px 0 #1e293b;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #fef08a; /* Groc daurat de Mario */
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.4);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+/* Píndola de Perfil d'Alumne */
+.user-profile-badge {
+  background: #ffffff;
+  border: 2.5px solid #1e293b;
+  box-shadow: var(--shadow-retro);
+  color: #1e293b;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-lg);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.user-profile-badge:hover {
+  background: #fefce8;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #1e293b;
+}
+
+.user-profile-badge:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #1e293b;
+}
+
+.user-avatar-icon {
+  font-size: 1.05rem;
+}
+
+.user-group-tag {
+  background: #e52521;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 0.12rem 0.45rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid #1e293b;
+}
+
+/* Puntuació d'Alumnat tipus Moneda Super Mario */
+.score-pill {
+  background: #facc15; /* Groc Moneda Super Mario */
+  border: 2.5px solid #1e293b;
+  box-shadow: 0 3px 0 #ca8a04, 0 4px 0 #1e293b;
+  color: #1e293b;
+  padding: 0.35rem 0.8rem;
+  border-radius: var(--radius-lg);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 800;
+  position: relative;
+}
+
+.score-pill strong {
+  font-size: 1.15rem;
+  color: #991b1b;
+}
+
+.score-delta-chip {
+  position: absolute;
+  top: -12px;
+  right: -8px;
+  background: #e52521;
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  display: none;
+}
+
+/* ==========================================================================
+   SELECTOR DE MISSIONS: NAVEGACIÓ CATEGORITZADA (BLANC, VERMELL I SENSE SCROLL)
+   ========================================================================== */
+.level-nav {
+  background: #ffffff;
+  border-bottom: 3.5px solid #1e293b;
+  padding: 0.75rem 1rem 0.85rem 1rem;
+  overflow-x: hidden; /* SENSE SCROLL HORITZONTAL */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+/* Capçals de Menú i Submenú per a màxima claredat visual */
+.nav-tier {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.nav-tier-main {
+  position: relative;
+}
+
+.nav-tier-heading,
+.submenu-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-tier-pill {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  border-radius: var(--radius-sm);
+  padding: 0.18rem 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-transform: uppercase;
+}
+
+.main-menu-pill {
+  background: #e52521;
+  color: #ffffff;
+  border: 2px solid #1e293b;
+  box-shadow: 0 2px 0 #991b1b;
+}
+
+.phase-selector-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.phase-tab {
+  appearance: none;
+  border: 2.5px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--radius-md);
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  box-shadow: 0 3px 0 #94a3b8;
+  transition: all 0.12s ease;
+  position: relative;
+}
+
+.phase-tab:hover:not(.locked) {
+  background: #ffffff;
+  color: #e52521;
+  border-color: #e52521;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 #e52521;
+}
+
+.phase-tab.active {
+  background: #e52521; /* Vermell Mario */
+  color: #ffffff;
+  border-color: #1e293b;
+  box-shadow: 0 4px 0 #991b1b, 0 5px 0 #1e293b;
+  transform: translateY(-1px);
+}
+
+/* Indicador triangular cap avall que assenyala el Submenú vinculat */
+.phase-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 6px 6px 0 6px;
+  border-style: solid;
+  border-color: #e52521 transparent transparent transparent;
+  z-index: 5;
+}
+
+.phase-tab:active:not(.locked) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #1e293b;
+}
+
+.phase-tab.completed {
+  border-color: #16a34a;
+}
+
+.phase-tab.completed .phase-check {
+  color: #16a34a;
+  font-weight: 800;
+}
+
+.phase-tab.active.completed .phase-check {
+  color: #fef08a;
+}
+
+/* Fase Bloquejada */
+.phase-tab.locked {
+  background: #f1f5f9 !important;
+  color: #94a3b8 !important;
+  border-color: #cbd5e1 !important;
+  box-shadow: none !important;
+  cursor: not-allowed !important;
+  opacity: 0.72;
+}
+
+/* Calaix del Submenú (missions de la fase activa) */
+.submenu-panel {
+  background: #f8fafc;
+  border: 2.5px solid #1e293b;
+  border-radius: var(--radius-md);
+  padding: 0.55rem 0.8rem 0.65rem 0.8rem;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.04), 0 3px 0 #cbd5e1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.submenu-pill {
+  background: #0284c7;
+  color: #ffffff;
+  border: 2px solid #1e293b;
+  box-shadow: 0 2px 0 #0369a1;
+}
+
+.sublevel-selector-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.sublevel-chip {
+  appearance: none;
+  border: 2px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  padding: 0.35rem 0.8rem;
+  border-radius: var(--radius-lg);
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  box-shadow: 0 2px 0 #cbd5e1;
+  transition: all 0.12s ease;
+}
+
+.sublevel-chip:hover:not(.locked) {
+  border-color: #e52521;
+  color: #e52521;
+  transform: translateY(-1px);
+  box-shadow: 0 3px 0 #e52521;
+}
+
+.sublevel-chip.active {
+  background: #fef2f2;
+  color: #e52521;
+  border-color: #e52521;
+  box-shadow: 0 3px 0 #e52521;
+  font-weight: 800;
+}
+
+.sublevel-chip.completed {
+  border-color: #16a34a;
+  color: #15803d;
+}
+
+.sublevel-chip.completed .chip-check {
+  color: #16a34a;
+  font-weight: 800;
+}
+
+/* Missió Bloquejada */
+.sublevel-chip.locked {
+  background: #f1f5f9 !important;
+  color: #94a3b8 !important;
+  border-color: #cbd5e1 !important;
+  border-style: dashed !important;
+  box-shadow: none !important;
+  cursor: not-allowed !important;
+  opacity: 0.72;
+}
+
+.stepper-chip {
+  background: #fefce8 !important;
+  border-color: #ca8a04 !important;
+  color: #854d0e !important;
+  font-weight: 800 !important;
+}
+
+.stepper-chip:hover {
+  background: #facc15 !important;
+  color: #000000 !important;
+}
+
+.level-stepper-controls {
+  display: inline-flex;
+  gap: 0.25rem;
+  align-items: center;
+}
+
+.stepper-btn {
+  padding: 0.22rem 0.6rem !important;
+  font-size: 0.9rem !important;
+  font-weight: 800 !important;
+  background: #ffffff !important;
+  border: 2px solid #1e293b !important;
+  color: #1e293b !important;
+  box-shadow: 0 2px 0 #1e293b !important;
+}
+
+.stepper-btn:hover {
+  background: #e52521 !important;
+  color: #ffffff !important;
+}
+
+/* ==========================================================================
+   ESPACIS DE TREBALL: LAYOUT PRINCIPAL (TARGETES BLANQUES I NÍTIDES)
+   ========================================================================== */
+.workspace {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 1.25rem;
+}
+
+.activity-layout {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 1.3rem;
+  align-items: start;
+}
+
+/* Targeta / Panell d'Estil Super Mario */
+.panel {
+  background: #ffffff;
+  border: 3.5px solid #1e293b;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-retro-lg);
+  padding: 1.2rem;
+  position: relative;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.8rem;
+  border-bottom: 2.5px solid #e2e8f0;
+  padding-bottom: 0.85rem;
+  margin-bottom: 0.9rem;
+}
+
+.activity-tag {
+  display: inline-block;
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 2px solid #e52521;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  margin-bottom: 0.4rem;
+}
+
+.panel-header h2 {
+  margin: 0;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.header-badges {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.wind-badge {
+  background: #e0f2fe;
+  border: 2px solid #0284c7;
+  color: #0369a1;
+  padding: 0.3rem 0.65rem;
+  border-radius: var(--radius-md);
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  box-shadow: 0 2px 0 #0284c7;
+}
+
+.hour-badge {
+  background: #fefce8;
+  border: 2px solid #ca8a04;
+  color: #854d0e;
+  padding: 0.3rem 0.65rem;
+  border-radius: var(--radius-md);
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  box-shadow: 0 2px 0 #ca8a04;
+}
+
+.hour-label {
+  font-size: 0.72rem;
+  color: #a16207;
+  text-transform: uppercase;
+}
+
+.scenario-description {
+  background: #f8fafc;
+  border: 2px solid #cbd5e1;
+  border-left: 5px solid #e52521;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  color: #334155;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+/* ==========================================================================
+   PESTANYES DE PROVES (PROVA 1, 2, 3) I SIMULACIÓ
+   ========================================================================== */
+.scratchpad-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.85rem;
+  border-bottom: 3px solid #1e293b;
+  padding-bottom: 0.5rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.scratchpad-tabs {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.scratch-tab {
+  appearance: none;
+  background: #ffffff;
+  border: 2.5px solid #1e293b;
+  color: #334155;
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 -2px 0 rgba(0, 0, 0, 0.05);
+  transition: all 0.12s ease;
+}
+
+.scratch-tab:hover {
+  background: #fee2e2;
+  color: #e52521;
+}
+
+.scratch-tab.active {
+  background: #e52521;
+  color: #ffffff;
+  border-bottom-color: #e52521;
+  box-shadow: 0 3px 0 #e52521;
+  transform: translateY(-2px);
+}
+
+.sim-tab-btn {
+  background: #fefce8 !important;
+  border-color: #ca8a04 !important;
+  color: #854d0e !important;
+}
+
+.sim-tab-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+  color: #94a3b8 !important;
+}
+
+/* ==========================================================================
+   ESTOIG PER PINTAR I COMPTAR SOBRE EL MAPA
+   ========================================================================== */
+.board-toolbar {
+  background: #f8fafc;
+  border: 2.5px solid #1e293b;
+  border-radius: var(--radius-md);
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+  box-shadow: var(--shadow-retro);
+}
+
+.prediction-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.mode-label {
+  font-size: 0.86rem;
+  color: #1e293b;
+}
+
+.brush-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.brush-btn {
+  appearance: none;
+  background: #ffffff;
+  border: 2px solid #1e293b;
+  color: #1e293b;
+  padding: 0.32rem 0.68rem;
+  border-radius: var(--radius-lg);
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 0 #1e293b;
+  transition: all 0.1s ease;
+}
+
+.brush-btn:hover {
+  background: #fefce8;
+  transform: translateY(-1px);
+  box-shadow: 0 3px 0 #1e293b;
+}
+
+.brush-btn.active {
+  background: #e52521;
+  color: #ffffff;
+  box-shadow: 0 1px 0 #991b1b;
+  transform: translateY(2px);
+}
+
+.prediction-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.6rem;
+  padding-top: 0.6rem;
+  border-top: 1.5px dashed #cbd5e1;
+}
+
+.painted-count {
+  font-size: 0.86rem;
+  color: #475569;
+}
+
+.painted-count strong {
+  color: #e52521;
+  font-size: 1.05rem;
+}
+
+/* ==========================================================================
+   GRAELLA 2D: NIVELL D'ESTIL SUPER MARIO WORLD
+   ========================================================================== */
+.grid-wrapper {
+  display: flex;
+  justify-content: center;
+  margin: 1rem 0;
+  overflow-x: auto;
+  padding: 0.5rem;
+}
+
+.grid-container {
+  display: inline-grid;
+  border: 4px solid #1e293b;
+  background: #86efac; /* Gespa verda Mario */
+  background-image: 
+    radial-gradient(#4ade80 15%, transparent 16%),
+    radial-gradient(#4ade80 15%, transparent 16%);
+  background-size: 16px 16px;
+  background-position: 0 0, 8px 8px;
+  gap: 2px;
+  user-select: none;
+  box-shadow: var(--shadow-retro-lg);
+  padding: 4px;
+  border-radius: var(--radius-md);
+}
+
+.grid-cell {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: #dcfce7;
+  border: 1px solid #86efac;
+  border-radius: 4px;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.grid-cell.interactive {
+  cursor: pointer;
+}
+
+.grid-cell.interactive:hover {
+  outline: 3px solid #e52521;
+  box-shadow: 0 0 10px rgba(229, 37, 33, 0.7);
+  z-index: 5;
+  transform: scale(1.08);
+}
+
+.grid-cell.cell-coord {
+  background: #f1f5f9;
+  color: #475569;
+  font-family: 'Share Tech Mono', monospace;
+  font-weight: 800;
+  font-size: 0.82rem;
+  border: 1px solid #cbd5e1;
+}
+
+.grid-cell.cell-ellipsis {
+  background: #e2e8f0;
+  color: #94a3b8;
+  font-weight: 800;
+  font-size: 0.78rem;
+}
+
+.grid-cell.cell-road {
+  background: #475569;
+  border: 1px solid #334155;
+}
+
+.grid-cell.cell-firebreak {
+  background: #f8fafc;
+  border: 2px dashed #ca8a04;
+}
+
+.grid-cell.cell-tree {
+  background: #dcfce7;
+  border: 1px solid #86efac;
+}
+
+.grid-cell.cell-dense-tree {
+  background: #bbf7d0;
+  border: 1.5px solid #16a34a;
+}
+
+.grid-cell.cell-heated-tree {
+  background: #ffedd5;
+  border: 1.5px solid #ea580c;
+  animation: heatPulseRetro 1.5s infinite alternate;
+}
+
+@keyframes heatPulseRetro {
+  0% { transform: scale(1); filter: brightness(1); }
+  100% { transform: scale(1.05); filter: brightness(1.2); }
+}
+
+.grid-cell.cell-dry-bush {
+  background: #fef3c7;
+  border: 1.5px solid #d97706;
+}
+
+.grid-cell.cell-river {
+  background: #bae6fd;
+  border: 1.5px solid #0284c7;
+}
+
+.grid-cell.cell-fire {
+  background: #fee2e2;
+  border: 2px solid #e52521;
+  box-shadow: 0 0 10px rgba(229, 37, 33, 0.5);
+  animation: fireBounceRetro 1.2s infinite alternate ease-in-out;
+  z-index: 2;
+}
+
+@keyframes fireBounceRetro {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.06); }
+}
+
+.grid-cell.cell-water-origin {
+  background: #e0f2fe;
+  border: 2px solid #0284c7;
+  box-shadow: 0 0 12px rgba(2, 132, 199, 0.6);
+  z-index: 2;
+}
+
+.grid-cell.cell-water-saved {
+  background: #ccfbf1;
+  border: 2px solid #0d9488;
+  box-shadow: 0 0 8px rgba(13, 148, 136, 0.5);
+}
+
+.grid-cell.cell-water-late {
+  background: #fef2f2;
+  border: 1.5px solid #dc2626;
+}
+
+.grid-cell.cell-house {
+  background: #ffffff;
+  border: 2px solid #1e293b;
+}
+
+.grid-cell.cell-house-burned {
+  background: #fee2e2;
+  border: 2px solid #dc2626;
+}
+
+.grid-cell.cell-house-saved {
+  background: #ccfbf1;
+  border: 2px solid #0d9488;
+}
+
+/* Marques de predicció de l'alumnat */
+.grid-cell.cell-pred-fire {
+  box-shadow: inset 0 0 0 3px #e52521, 0 0 8px rgba(229, 37, 33, 0.6) !important;
+  background-color: #fee2e2 !important;
+}
+
+.grid-cell.cell-pred-water {
+  box-shadow: inset 0 0 0 3px #0284c7, 0 0 8px rgba(2, 132, 199, 0.6) !important;
+  background-color: #e0f2fe !important;
+}
+
+.grid-cell.cell-pred-late {
+  box-shadow: inset 0 0 0 3px #dc2626 !important;
+  background-color: #fef2f2 !important;
+}
+
+.grid-cell.cell-pred-hour {
+  box-shadow: inset 0 0 0 2.5px #7c3aed !important;
+  background-color: #f5f3ff !important;
+}
+
+.grid-cell.cell-pred-correct {
+  box-shadow: inset 0 0 0 3.5px #16a34a, 0 0 12px rgba(22, 163, 74, 0.8) !important;
+  background-color: #dcfce7 !important;
+}
+
+.grid-cell.cell-pred-missed {
+  box-shadow: inset 0 0 0 3.5px #f97316, 0 0 12px rgba(249, 115, 22, 0.8) !important;
+  animation: pulseMissedRetro 0.6s infinite alternate;
+}
+
+.grid-cell.cell-pred-wrong {
+  box-shadow: inset 0 0 0 3.5px #ef4444, 0 0 12px rgba(239, 68, 68, 0.8) !important;
+  background-color: #fee2e2 !important;
+}
+
+@keyframes pulseMissedRetro {
+  0% { transform: scale(0.95); }
+  100% { transform: scale(1.08); }
+}
+
+/* ==========================================================================
+   BARRA DE MÈTRIQUES: TELEMETRIA RETRO CLARA
+   ========================================================================== */
+.metrics-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+
+.metric-item {
+  background: #ffffff;
+  border: 2.5px solid #1e293b;
+  box-shadow: var(--shadow-retro);
+  border-radius: var(--radius-md);
+  padding: 0.55rem 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.metric-icon {
+  font-size: 1.4rem;
+}
+
+.metric-label {
+  font-size: 0.75rem;
+  color: #64748b;
+  display: block;
+  font-weight: 600;
+}
+
+.metric-item strong {
+  font-size: 1.15rem;
+  color: #0f172a;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 800;
+}
+
+.metric-fire strong { color: #e52521; }
+.metric-saved strong { color: #0284c7; }
+.metric-tree strong { color: #16a34a; }
+
+/* ==========================================================================
+   CONSOLA DE SIMULACIÓ TEMPORAL
+   ========================================================================== */
+.timeline-controls {
+  background: #f8fafc;
+  border: 2.5px solid #1e293b;
+  box-shadow: var(--shadow-retro);
+  border-radius: var(--radius-md);
+  padding: 0.75rem;
+  margin-top: 1rem;
+}
+
+.timeline-playback {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-bottom: 0.6rem;
+}
+
+.timeline-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.timeline-slider {
+  flex: 1;
+  accent-color: #e52521;
+}
+
+/* ==========================================================================
+   COLUMNA DRETA: DESPATX DE MISSIÓ I AUTOCORRECCIÓ («RESOL EL REPTE»)
+   ========================================================================== */
+.assessment-panel {
+  background: #ffffff;
+  border: 3.5px solid #1e293b;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-retro-lg);
+  padding: 1.25rem;
+  position: relative;
+}
+
+.exercise-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Targeta d'introducció / consigna */
+.exercise-intro-card {
+  background: #f8fafc;
+  border: 2px solid #cbd5e1;
+  border-radius: var(--radius-md);
+  padding: 0.75rem 0.95rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.intro-step {
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: #e52521;
+  white-space: nowrap;
+}
+
+.intro-text {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #334155;
+  line-height: 1.45;
+}
+
+/* TAULA DE PREDICCIÓ RETRO ARCADE */
+.table-container-responsive {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  border: 3px solid #1e293b;
+  box-shadow: 0 4px 0 #cbd5e1, 0 6px 14px rgba(0, 0, 0, 0.05);
+  background: #ffffff;
+  margin: 0.5rem 0 0.8rem 0;
+}
+
+.exercise-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-family: 'Fredoka', sans-serif;
+  background: #ffffff;
+}
+
+.exercise-table thead {
+  background: #e52521;
+  color: #ffffff;
+  border-bottom: 3px solid #1e293b;
+}
+
+.exercise-table thead th {
+  padding: 0.75rem 0.9rem;
+  font-size: 0.86rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.exercise-table thead th:last-child {
+  border-left: 2px solid rgba(255, 255, 255, 0.25);
+}
+
+.exercise-table tbody tr {
+  border-bottom: 2px solid #e2e8f0;
+  transition: background-color 0.12s ease;
+}
+
+.exercise-table tbody tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+.exercise-table tbody tr:hover {
+  background: #fee2e2;
+}
+
+.exercise-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.exercise-table tbody td {
+  padding: 0.65rem 0.9rem;
+  vertical-align: middle;
+}
+
+.exercise-table tbody td:last-child {
+  border-left: 2px solid #e2e8f0;
+}
+
+/* Pills per a les Hores a la Taula */
+.table-time-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 800;
+  border: 2px solid #cbd5e1;
+  background: #ffffff;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.05);
+  white-space: nowrap;
+}
+
+.table-time-pill.pill-start {
+  background: #eff6ff;
+  border-color: #3b82f6;
+  color: #1d4ed8;
+}
+
+.table-time-pill.pill-hour {
+  background: #fff1f2;
+  border-color: #fca5a5;
+  color: #b91c1c;
+}
+
+/* Xip per a valors d'exemple (ja donats) */
+.given-value-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #e0f2fe;
+  border: 2px solid #0284c7;
+  color: #0369a1;
+  border-radius: 10px;
+  padding: 0.35rem 0.75rem;
+  box-shadow: 0 2px 0 #0284c7;
+}
+
+.given-number {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #0c4a6e;
+}
+
+.given-unit {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #0369a1;
+}
+
+.given-badge {
+  font-size: 0.72rem;
+  font-weight: 800;
+  background: #ffffff;
+  color: #0284c7;
+  padding: 0.15rem 0.45rem;
+  border-radius: 6px;
+  border: 1px solid #bae6fd;
+  text-transform: uppercase;
+}
+
+/* Embolcall d'Input per a la cel·la de la taula */
+.table-input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.answer-input {
+  background: #ffffff;
+  border: 2.5px solid #1e293b;
+  border-radius: 10px;
+  color: #0f172a;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 800;
+  text-align: center;
+  padding: 0.45rem 0.65rem;
+  width: 90px;
+  box-shadow: 0 3px 0 #cbd5e1;
+  transition: all 0.12s ease;
+}
+
+.answer-input:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: #e52521;
+  box-shadow: 0 3px 0 #e52521, 0 0 0 3px rgba(229, 37, 33, 0.2);
+}
+
+.answer-input.correct-answer {
+  background: #f0fdf4 !important;
+  border-color: #16a34a !important;
+  color: #15803d !important;
+  box-shadow: 0 3px 0 #16a34a, 0 0 0 3px rgba(22, 163, 74, 0.25) !important;
+  animation: pulseGreen 0.4s ease;
+}
+
+.answer-input.wrong-answer {
+  background: #fef2f2 !important;
+  border-color: #dc2626 !important;
+  color: #991b1b !important;
+  box-shadow: 0 3px 0 #dc2626, 0 0 0 3px rgba(220, 38, 38, 0.25) !important;
+  animation: shakeInput 0.35s ease;
+}
+
+@keyframes pulseGreen {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+@keyframes shakeInput {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  50% { transform: translateX(4px); }
+  75% { transform: translateX(-3px); }
+}
+
+.input-unit-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.error-msg {
+  display: none;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #dc2626;
+  width: 100%;
+  margin-top: 0.2rem;
+}
+
+/* CAIXA DE PREGUNTA BONUS (ESTRELLA DAURADA) */
+.bonus-challenge-box {
+  background: #fffbeb;
+  border: 3px solid #f59e0b;
+  border-radius: var(--radius-md);
+  padding: 1rem 1.15rem;
+  margin-top: 0.5rem;
+  box-shadow: 0 4px 0 #d97706, 0 6px 14px rgba(245, 158, 11, 0.15);
+}
+
+.bonus-challenge-badge {
+  display: inline-block;
+  background: #fef3c7;
+  border: 1.5px solid #f59e0b;
+  color: #b45309;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  margin-bottom: 0.45rem;
+}
+
+.bonus-question-title {
+  margin: 0 0 0.35rem 0;
+  font-size: 0.98rem;
+  font-family: 'Fredoka', sans-serif;
+  color: #78350f;
+  line-height: 1.35;
+}
+
+.bonus-hint {
+  display: block;
+  font-size: 0.84rem;
+  color: #92400e;
+  margin: 0 0 0.7rem 0;
+  line-height: 1.45;
+}
+
+.bonus-input-wrap .bonus-input {
+  width: 140px;
+  text-align: center;
+}
+
+/* TARGETES DE PREGUNTES PER A ACTIVITATS SENSE TAULA */
+.field-card {
+  background: #ffffff;
+  border: 2.5px solid #cbd5e1;
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  margin-bottom: 0.75rem;
+  box-shadow: 0 3px 0 #e2e8f0;
+}
+
+.field-card label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.93rem;
+  color: #0f172a;
+  margin-bottom: 0.3rem;
+  line-height: 1.4;
+}
+
+.field-card .hint {
+  display: block;
+  font-size: 0.83rem;
+  color: #64748b;
+  margin-bottom: 0.65rem;
+  line-height: 1.4;
+}
+
+.field-card select.answer-input {
+  width: 100%;
+  max-width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* BARRA D'ACCIONS DE L'AVALUACIÓ */
+.assessment-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 1.25rem;
+}
+
+#checkAnswerBtn {
+  background: #16a34a;
+  color: #ffffff;
+  border: 3px solid #1e293b;
+  box-shadow: 0 4px 0 #14532d, 0 5px 0 #1e293b;
+  font-size: 1rem;
+  padding: 0.75rem 1.25rem;
+  font-weight: 800;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+#checkAnswerBtn:hover {
+  background: #22c55e;
+}
+
+#checkAnswerBtn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #14532d, 0 2px 0 #1e293b;
+}
+
+#hintBtn {
+  background: #fffbeb;
+  color: #92400e;
+  border: 2.5px solid #d97706;
+  box-shadow: 0 3px 0 #b45309;
+  font-size: 0.9rem;
+  padding: 0.55rem 1rem;
+  font-weight: 700;
+  border-radius: 10px;
+}
+
+#hintBtn:hover {
+  background: #fef3c7;
+}
+
+/* CAIXES DE FEEDBACK I PISTES */
+.feedback-box {
+  margin-top: 1rem;
+  padding: 0.95rem 1.15rem;
+  border-radius: var(--radius-md);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  font-weight: 600;
+  border: 3px solid #1e293b;
+}
+
+.feedback-box.success {
+  background: #ecfdf5;
+  border-color: #16a34a;
+  color: #14532d;
+  box-shadow: 0 4px 0 #15803d;
+}
+
+.feedback-box.error {
+  background: #fef2f2;
+  border-color: #dc2626;
+  color: #7f1d1d;
+  box-shadow: 0 4px 0 #991b1b;
+}
+
+.hint-box {
+  background: #fefce8;
+  border: 2.5px solid #ca8a04;
+  color: #713f12;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  font-size: 0.88rem;
+  line-height: 1.45;
+  margin-top: 0.8rem;
+  box-shadow: 0 3px 0 #d97706;
+}
+
+.pedagogical-note {
+  margin-top: 1.1rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  background: #f8fafc;
+  border: 2px dashed #94a3b8;
+  font-size: 0.85rem;
+  color: #475569;
+  line-height: 1.45;
+}
+
+.pedagogical-note:empty {
+  display: none;
+}
+
+/* ==========================================================================
+   BOTONS GENERALS: BOTONS 3D ARCADE DE SUPER MARIO (VERMELLS I BLANCS)
+   ========================================================================== */
+.btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1.15rem;
+  border-radius: var(--radius-md);
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 2.5px solid #1e293b;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  text-decoration: none;
+}
+
+.btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #1e293b !important;
+}
+
+.btn-primary {
+  background: #e52521; /* Vermell Mario */
+  color: #ffffff;
+  box-shadow: 0 4px 0 #991b1b, 0 5px 0 #1e293b;
+}
+
+.btn-primary:hover {
+  background: #ff3b30;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 #991b1b, 0 6px 0 #1e293b;
+}
+
+.btn-secondary {
+  background: #ffffff;
+  color: #1e293b;
+  box-shadow: var(--shadow-retro);
+}
+
+.btn-secondary:hover {
+  background: #f8fafc;
+  color: #e52521;
+  border-color: #e52521;
+}
+
+.btn-outline {
+  background: #ffffff;
+  color: #334155;
+  border: 2px solid #94a3b8;
+  box-shadow: 0 2px 0 #94a3b8;
+}
+
+.btn-outline:hover {
+  border-color: #1e293b;
+  color: #1e293b;
+}
+
+.btn-sm {
+  padding: 0.35rem 0.75rem;
+  font-size: 0.82rem;
+}
+
+.btn-lg {
+  padding: 0.75rem 1.6rem;
+  font-size: 1.1rem;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* ==========================================================================
+   VISTA DE TEORIA I MANUAL TÀCTIC
+   ========================================================================== */
+.theory-view {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.theory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.25rem;
+}
+
+.theory-card {
+  background: #ffffff;
+  border: 3.5px solid #1e293b;
+  box-shadow: var(--shadow-retro-lg);
+  border-radius: var(--radius-lg);
+  padding: 1.3rem;
+}
+
+.theory-card h2 {
+  margin: 0.3rem 0 0.8rem 0;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.25rem;
+  color: #e52521;
+}
+
+.concept-list {
+  padding-left: 1.2rem;
+  color: #334155;
+  line-height: 1.6;
+}
+
+.legend-showcase {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-top: 0.8rem;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  background: #f8fafc;
+  border: 2px solid #e2e8f0;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-md);
+}
+
+/* ==========================================================================
+   MODALS: LOGIN DE L'ALUMNAT I DIPLOMA COMPETENCIAL
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 1rem;
+}
+
+.login-card {
+  background: #ffffff;
+  border: 4px solid #1e293b;
+  box-shadow: 0 8px 0 #1e293b, 0 20px 40px rgba(0,0,0,0.3);
+  border-radius: var(--radius-xl);
+  max-width: 460px;
+  width: 100%;
+  overflow: hidden;
+  animation: popIn 0.25s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.85); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.login-header {
+  background: #e52521;
+  color: #ffffff;
+  padding: 1.3rem;
+  text-align: center;
+  border-bottom: 3.5px solid #1e293b;
+}
+
+.login-icon {
+  font-size: 2.6rem;
+  margin-bottom: 0.3rem;
+}
+
+.login-header h2 {
+  margin: 0;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.45rem;
+  letter-spacing: 0.04em;
+  text-shadow: 2px 2px 0 #991b1b;
+}
+
+.login-subtitle {
+  margin: 0.2rem 0 0 0;
+  font-size: 0.86rem;
+  color: #fef08a;
+}
+
+#login-form {
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 0.35rem;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  background: #f8fafc;
+  border: 2.5px solid #1e293b;
+  color: #0f172a;
+  padding: 0.6rem 0.85rem;
+  border-radius: var(--radius-md);
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: #e52521;
+  box-shadow: 0 0 10px rgba(229, 37, 33, 0.4);
+}
+
+.login-instructions {
+  background: #fefce8;
+  border: 2px solid #ca8a04;
+  padding: 0.75rem;
+  border-radius: var(--radius-md);
+  font-size: 0.84rem;
+  color: #713f12;
+  line-height: 1.45;
+}
+
+/* DIPLOMA OFICIAL (BLANC, OR I VERMELL) */
+.diploma-card {
+  background: #ffffff;
+  border: 4px solid #1e293b;
+  box-shadow: var(--shadow-retro-lg);
+  border-radius: var(--radius-lg);
+  padding: 1.8rem;
+  max-width: 780px;
+  width: 100%;
+  color: #0f172a;
+}
+
+.diploma-border-inner {
+  border: 3px double #e52521;
+  padding: 1.5rem;
+  border-radius: var(--radius-md);
+  background: #fffdfa;
+}
+
+.diploma-main-title {
+  color: #e52521 !important;
+  font-family: 'Fredoka', sans-serif;
+  text-shadow: none !important;
+}
+
+.diploma-student-name {
+  color: #0f172a !important;
+  font-family: 'Fredoka', sans-serif;
+}
+
+/* ==========================================================================
+   SPRITES VECTORIALS ANIMATS DE JOC (SUPER MARIO STYLE)
+   ========================================================================== */
+.cell-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* 1. Arbre Viu tipus Mario */
+.tree-svg .foliage-sway {
+  transform-origin: 20px 28px;
+  animation: treeSwayRetro 3.5s ease-in-out infinite alternate;
+}
+
+@keyframes treeSwayRetro {
+  0% { transform: rotate(0deg); }
+  50% { transform: rotate(2deg); }
+  100% { transform: rotate(-2deg); }
+}
+
+/* 2. Flames de Foc: Fire Flower Style */
+.fire-svg .flame-back {
+  transform-origin: 20px 32px;
+  animation: flameBackRetro 1.2s ease-in-out infinite alternate;
+}
+
+.fire-svg .flame-front {
+  transform-origin: 20px 30px;
+  animation: flameFrontRetro 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes flameBackRetro {
+  0% { transform: scale(0.95); }
+  100% { transform: scale(1.1); }
+}
+
+@keyframes flameFrontRetro {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.15, 1.2); }
+}
+
+.fire-svg .ember-spark {
+  animation: emberRiseRetro 1.5s ease-out infinite;
+}
+
+@keyframes emberRiseRetro {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-16px) scale(0.3); opacity: 0; }
+}
+
+/* 3. Origen d'Aigua: Font Blava de Mario amb Espurnes */
+.water-origin-svg .ripple-outer {
+  transform-origin: 20px 20px;
+  animation: rippleOuterRetro 2s ease-out infinite;
+}
+
+.water-origin-svg .ripple-mid {
+  transform-origin: 20px 20px;
+  animation: rippleMidRetro 1.6s ease-out infinite;
+}
+
+@keyframes rippleOuterRetro {
+  0% { transform: scale(0.4); opacity: 1; }
+  100% { transform: scale(1.3); opacity: 0; }
+}
+
+@keyframes rippleMidRetro {
+  0% { transform: scale(0.3); opacity: 0.9; }
+  100% { transform: scale(1.05); opacity: 0; }
+}
+
+/* 4. Arbre Salvat per Aigua: Cúpula Escut Cristal·lí */
+.water-saved-svg .hydro-shield-dome {
+  transform-origin: 20px 20px;
+  animation: shieldPulseRetro 2s ease-in-out infinite alternate;
+}
+
+@keyframes shieldPulseRetro {
+  0% { filter: drop-shadow(0 0 2px #0284c7); stroke: #0284c7; }
+  100% { filter: drop-shadow(0 0 6px #38bdf8); stroke: #38bdf8; }
+}
+
+.water-saved-svg .orbit-droplet {
+  transform-origin: 20px 20px;
+  animation: orbitDroplets 3.5s linear infinite;
+}
+
+@keyframes orbitDroplets {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* 5. Aigua Apagat Tard: Fum blanc de vapor */
+.water-late-svg .steam-wisp {
+  animation: steamRiseRetro 1.8s ease-out infinite;
+}
+
+@keyframes steamRiseRetro {
+  0% { transform: translateY(0); opacity: 0; }
+  50% { opacity: 0.7; }
+  100% { transform: translateY(-12px); opacity: 0; }
+}
+
+/* 6. Canal de flux ràpid */
+.river-svg .river-wave {
+  animation: riverCurrentRetro 1.2s linear infinite;
+}
+
+@keyframes riverCurrentRetro {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(8px); }
+}
+
+/* Insígnies tàctiques de dibuix sobre la casella */
+.cell-tactical-badge {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 800;
+  border-radius: 4px;
+  z-index: 4;
+}
+
+.hour-badge-chip {
+  position: absolute;
+  bottom: 1px;
+  right: 1px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 1px 4px;
+  border-radius: 4px;
+  line-height: 1.1;
+  border: 1.5px solid #1e293b;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.hour-h1 { background: #facc15; color: #000; }
+.hour-h2 { background: #f97316; color: #fff; }
+.hour-h3 { background: #e52521; color: #fff; }
+.hour-h4 { background: #b91c1c; color: #fff; }
+.hour-h5 { background: #7f1d1d; color: #fff; }
+
+.badge-stamp-fire {
+  font-size: 1.2rem;
+  filter: drop-shadow(0 2px 4px rgba(229, 37, 33, 0.6));
+}
+
+.badge-stamp-water {
+  font-size: 1.2rem;
+  filter: drop-shadow(0 2px 4px rgba(2, 132, 199, 0.6));
+}
+
+.btn-tutorial-pulse {
+  background: #facc15 !important;
+  color: #1e293b !important;
+  border: 2.5px solid #1e293b !important;
+  font-weight: 800 !important;
+  box-shadow: 0 3px 0 #ca8a04, 0 4px 0 #1e293b !important;
+  animation: tutBounceRetro 2s infinite ease-in-out;
+}
+
+@keyframes tutBounceRetro {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+/* ==========================================================================
+   MODAL BRIEFING: MINI-TUTORIAL INTERACTIU DEL COMPONENT ACTIU
+   (Es mostra com a briefing abans d'iniciar l'exercici)
+   ========================================================================== */
+.tutorial-briefing-modal {
+  border: 3.5px solid #1e293b;
+  border-radius: 20px;
+  max-width: 660px;
+  width: 92%;
+  padding: 0;
+  background: #ffffff;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35), 0 6px 0 #1e293b;
+  overflow: hidden;
+}
+
+.tutorial-modal-header {
+  background: #fef2f2;
+  border-bottom: 3px solid #1e293b;
+  padding: 1.1rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  position: relative;
+}
+
+.tut-modal-badge-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.briefing-tactical-chip {
+  background: #e52521;
+  color: #ffffff;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  border: 1.5px solid #1e293b;
+}
+
+.tutorial-modal-title {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #1e293b;
+  margin: 0;
+}
+
+.tutorial-modal-header .btn-close {
+  position: absolute;
+  top: 1rem;
+  right: 1.25rem;
+  background: #ffffff;
+  border: 2px solid #1e293b;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 0 #cbd5e1;
+  transition: all 0.1s ease;
+}
+
+.tutorial-modal-header .btn-close:hover {
+  background: #fee2e2;
+  color: #e52521;
+  border-color: #e52521;
+}
+
+.tutorial-modal-body {
+  padding: 1.25rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: #334155;
+}
+
+.tutorial-modal-body p {
+  margin: 0 0 0.5rem 0;
+}
+
+.component-tutorial-demo-box {
+  background: #f8fafc;
+  border: 2.5px dashed #cbd5e1;
+  border-radius: 12px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.demo-controls-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.tutorial-modal-footer {
+  background: #f8fafc;
+  border-top: 2.5px solid #1e293b;
+  padding: 1rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.tut-footer-hint {
+  font-size: 0.85rem;
+  color: #64748b;
+  margin: 0;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   NOTIFICACIÓ FLOTANT D'AVÍS I MISSIONS BLOQUEJADES
+   ========================================================================== */
+.pyros-toast {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-25px);
+  background: #1e293b;
+  color: #fef08a;
+  border: 3px solid #e52521;
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1.4rem;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  font-size: 0.96rem;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), 0 4px 0 #991b1b;
+  z-index: 100000;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.22s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.22s ease;
+  max-width: 90vw;
+  text-align: center;
+}
+
+.pyros-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ==========================================================================
+   MINI-TUTORIAL D'ENTRENAMENT INICIAL (CONTROLS I FEEDBACK)
+   ========================================================================== */
+.tut-controls-group {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.home-tut-feedback-box {
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin-top: 0.65rem;
+  border: 2px solid #1e293b;
+  box-shadow: 0 3px 0 #cbd5e1;
+  animation: fadeIn 0.2s ease-in;
+}
+
+.home-tut-feedback-box.warning {
+  background: #fef3c7;
+  border-color: #d97706;
+  color: #92400e;
+}
+
+.home-tut-feedback-box.info {
+  background: #e0f2fe;
+  border-color: #0284c7;
+  color: #0369a1;
+}
+
+.home-tut-feedback-box.success {
+  background: #dcfce7;
+  border-color: #16a34a;
+  color: #166534;
+}
+
+.btn-success-mario {
+  background: #16a34a !important;
+  border-color: #1e293b !important;
+  color: #ffffff !important;
+  box-shadow: 0 3px 0 #15803d, 0 4px 0 #1e293b !important;
+  font-weight: 800 !important;
+}
+
+.pulse-highlight {
+  animation: tutPulse 1.2s infinite ease-in-out;
+}
+
+@keyframes tutPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 3px 0 #1e293b;
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 12px #e52521, 0 3px 0 #1e293b;
+  }
+}
+
+.dot-stamp-fire {
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.component-tutorial-card {
+  background: #ffffff;
+  border: 3.5px solid #1e293b;
+  border-radius: var(--radius-lg);
+  margin-bottom: 1.2rem;
+  box-shadow: var(--shadow-retro-lg);
+  overflow: hidden;
+  animation: cardSlideDown 0.25s ease-out;
+}
+
+.component-tutorial-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.1rem;
+  background: #fef2f2;
+  border-bottom: 2.5px solid #1e293b;
+}
+
+.component-badge {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  background: #e52521;
+  color: #ffffff;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  border: 1.5px solid #1e293b;
+}
+
+.component-tutorial-header h3 {
+  margin: 0;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.15rem;
+  color: #0f172a;
+}
+
+.close-card-btn {
+  background: #ffffff;
+  border: 2px solid #1e293b;
+  color: #1e293b;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 2px 0 #1e293b;
+}
+
+.close-card-btn:hover {
+  background: #fee2e2;
+  color: #e52521;
+}
+
+.component-tutorial-content {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 1.2rem;
+  padding: 1.2rem;
+  align-items: center;
+}
+
+.component-tutorial-text {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #334155;
+}
+
+.component-tutorial-text strong {
+  color: #e52521;
+}
+
+.component-tutorial-demo {
+  background: #f8fafc;
+  border: 2.5px solid #1e293b;
+  border-radius: var(--radius-md);
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+  box-shadow: var(--shadow-retro);
+}
+
+.comp-demo-grid {
+  display: inline-grid;
+  gap: 2px;
+  background: #86efac;
+  border: 2.5px solid #1e293b;
+  padding: 3px;
+  border-radius: 6px;
+}
+
+.comp-tut-cell {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #dcfce7;
+  border-radius: 3px;
+}
+
+/* ==========================================================================
+   PÀGINA INICIAL AMB MINI-TUTORIAL D'ENTRENAMENT (BLANC I VERMELL)
+   ========================================================================== */
+.home-tutorial-view {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.home-hero {
+  text-align: center;
+  padding: 1.8rem 1rem 1.2rem 1rem;
+  background: #ffffff;
+  border: 3.5px solid #1e293b;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-retro-lg);
+}
+
+.hero-tactical-tag {
+  display: inline-block;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #e52521;
+  background: #fee2e2;
+  border: 2px solid #e52521;
+  padding: 0.25rem 0.85rem;
+  border-radius: 999px;
+  margin-bottom: 0.75rem;
+}
+
+.hero-title {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: #e52521;
+  letter-spacing: 0.04em;
+  margin: 0.2rem 0;
+  text-shadow: 2px 2px 0 #991b1b, 4px 4px 0 #1e293b;
+}
+
+.hero-desc {
+  max-width: 740px;
+  margin: 0.6rem auto 0 auto;
+  font-size: 1.05rem;
+  color: #334155;
+  line-height: 1.55;
+}
+
+.home-tutorial-panel {
+  background: #ffffff;
+  border: 3.5px solid #1e293b;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-retro-lg);
+  overflow: hidden;
+}
+
+.tutorial-tabs-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  padding: 0.85rem 1.3rem;
+  background: #fef2f2;
+  border-bottom: 3px solid #1e293b;
+}
+
+.tut-label {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: #b91c1c;
+}
+
+.tut-lesson-selector {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.tut-lesson-btn {
+  background: #ffffff;
+  border: 2.5px solid #1e293b;
+  color: #334155;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  box-shadow: 0 2px 0 #1e293b;
+  transition: all 0.12s ease;
+}
+
+.tut-lesson-btn:hover {
+  background: #fefce8;
+  color: #e52521;
+}
+
+.tut-lesson-btn.active {
+  background: #e52521;
+  color: #ffffff;
+  box-shadow: 0 1px 0 #1e293b;
+  transform: translateY(2px);
+}
+
+.tutorial-interactive-body {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 1.6rem;
+  padding: 1.6rem;
+  align-items: center;
+}
+
+.tut-explanation h3 {
+  margin: 0 0 0.6rem 0;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.35rem;
+  color: #0f172a;
+}
+
+.tut-text {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #334155;
+}
+
+.tut-alert {
+  background: #fef2f2;
+  border: 2.5px solid #e52521;
+  border-left: 6px solid #e52521;
+  padding: 0.75rem 1rem;
+  margin: 0.9rem 0;
+  font-size: 0.88rem;
+  color: #991b1b;
+  border-radius: var(--radius-sm);
+}
+
+.tut-step-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+.tut-step-counter {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #1e293b;
+  background: #facc15;
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--radius-md);
+  border: 2px solid #1e293b;
+  box-shadow: 0 2px 0 #ca8a04;
+}
+
+.tut-tip-note {
+  margin-top: 0.85rem;
+  font-size: 0.85rem;
+  color: #64748b;
+  font-style: italic;
+}
+
+.tut-playground {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  background: #f8fafc;
+  border: 3px solid #1e293b;
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-retro);
+}
+
+.tut-grid-container {
+  display: inline-grid;
+  gap: 2.5px;
+  background: #86efac;
+  border: 3.5px solid #1e293b;
+  padding: 4px;
+  border-radius: 8px;
+  box-shadow: var(--shadow-retro);
+}
+
+.tut-cell {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #dcfce7;
+  border-radius: 3px;
+}
+
+.tut-legend-quick {
+  display: flex;
+  gap: 1.1rem;
+  font-size: 0.82rem;
+  color: #475569;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+}
+
+.dot-legend {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  border: 1.5px solid #1e293b;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+
+.dot-tree { background: #16a34a; }
+.dot-fire { background: #e52521; }
+.dot-water { background: #0284c7; }
+
+/* Targetes de regles a la pantalla d'inici */
+.home-rules-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.1rem;
+}
+
+.home-rule-card {
+  background: #ffffff;
+  border: 3px solid #1e293b;
+  border-radius: var(--radius-lg);
+  padding: 1.2rem;
+  box-shadow: var(--shadow-retro);
+  transition: transform 0.12s ease;
+}
+
+.home-rule-card:hover {
+  border-color: #e52521;
+  transform: translateY(-3px);
+  box-shadow: 0 7px 0 #1e293b;
+}
+
+.rule-icon-box {
+  font-size: 2rem;
+  margin-bottom: 0.4rem;
+}
+
+.home-rule-card h4 {
+  margin: 0 0 0.4rem 0;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #e52521;
+}
+
+.home-rule-card p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: #475569;
+  line-height: 1.5;
+}
+
+.home-start-footer {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1rem;
+}
+
+@media (max-width: 900px) {
+  .activity-layout {
+    grid-template-columns: 1fr;
+  }
+  .tutorial-interactive-body {
+    grid-template-columns: 1fr;
+  }
+  .component-tutorial-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   CONFIGURACIÓ D'IMPRESSIÓ (FULLS A4 I DIPLOMA)
+   ========================================================================== */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .app-header,
+  .level-nav,
+  .activity-layout,
+  .theory-view,
+  .modal-backdrop,
+  .diploma-actions-bar {
+    display: none !important;
+  }
+  .printable-worksheet,
+  #diploma-modal {
+    display: block !important;
+    position: static !important;
+    background: transparent !important;
+  }
+  .diploma-card {
+    border: 3px double #000000 !important;
+    color: #000000 !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+  }
+  .diploma-border-inner {
+    background: #ffffff !important;
+    border-color: #000000 !important;
+  }
+  .diploma-header h2,
+  .diploma-student-name,
+  .diploma-grade-desc {
+    color: #000000 !important;
+    text-shadow: none !important;
+  }
+}

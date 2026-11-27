@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pyros — La propagació del foc | Videojoc Educatiu de Rescat Forestal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Modal de Login / Identificació de l'Alumne/a -->
+  <div id="login-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle" style="display: none;">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="login-icon">🔥</div>
+        <h2 id="loginModalTitle">IDENTIFICACIÓ DE L'ALUMNE/A</h2>
+        <p class="login-subtitle">Pyros: La propagació del foc · Àmbit tecnològic</p>
+      </div>
+      <form id="login-form">
+        <div class="form-group">
+          <label for="input-nom">Nom de l'alumne/a: <span class="required">*</span></label>
+          <input type="text" id="input-nom" placeholder="Ex: Maria" required autocomplete="name" />
+        </div>
+        <div class="form-group">
+          <label for="input-cognoms">Cognoms: <span class="required">*</span></label>
+          <input type="text" id="input-cognoms" placeholder="Ex: Garcia Puig" required autocomplete="family-name" />
+        </div>
+        <div class="form-group">
+          <label for="input-curs">Curs / Grup: <span class="required">*</span></label>
+          <select id="input-curs" required>
+            <option value="1r ESO A">1r ESO A</option>
+            <option value="1r ESO B">1r ESO B</option>
+            <option value="2n ESO A" selected>2n ESO A</option>
+            <option value="2n ESO B">2n ESO B</option>
+            <option value="3r ESO A">3r ESO A</option>
+            <option value="3r ESO B">3r ESO B</option>
+            <option value="4t ESO A">4t ESO A</option>
+            <option value="4t ESO B">4t ESO B</option>
+            <option value="1r Batxillerat">1r Batxillerat</option>
+            <option value="Altre grup">Altre grup</option>
+          </select>
+        </div>
+        <div class="login-instructions">
+          ℹ️ Comences amb <strong>100 punts</strong> de partida. Cada error o pista que demanis et restarà punts. Al finalitzar tots els reptes, rebràs el teu <strong>Diploma Oficial</strong> amb qualificació competencial (<strong>NA, AS, AN o AE</strong>).
+        </div>
+        <button type="submit" id="btn-start-mission" class="btn btn-primary btn-block">
+          Començar el Repte de Pyros 🔥
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-icon" aria-hidden="true">🔥</span>
+      <div>
+        <h1>Pyros: La propagació del foc</h1>
+        <p class="subtitle">Raonament algorísmic · Pinta, prediu, comprova i simula · Àmbit tecnològic</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <!-- Identificació de l'Alumne / Docent -->
+      <button type="button" class="user-profile-badge" id="userProfileBtn" title="Fes clic per canviar d'alumne/a o grup">
+        <span class="user-avatar-icon" id="userAvatarIcon">👤</span>
+        <span id="headerStudentName">Identifica't</span>
+        <span class="user-group-tag" id="headerStudentGroup">--</span>
+      </button>
+
+      <!-- Puntuació amb descompte d'errors i pistes -->
+      <div class="score-pill deduction-score-pill" id="headerScorePill" title="Puntuació inicial: 100 pts. Els errors i pistes resten punts!" aria-live="polite">
+        <span>⭐ Puntuació:</span>
+        <strong id="headerScoreVal">100</strong>
+        <span>pts</span>
+        <span id="scoreDeltaNotification" class="score-delta-chip" aria-hidden="true"></span>
+      </div>
+
+      <!-- Progrés de reptes -->
+      <div class="score-pill" id="globalProgress" aria-live="polite">
+        <span>Progrés:</span>
+        <strong id="completedCount">0 / 12</strong>
+      </div>
+
+      <!-- Botó de Restaurar Joc -->
+      <button type="button" class="btn btn-sm btn-outline" id="restartGameBtn" title="Reinicia la partida i restableix la puntuació a 100 punts">
+        🔄 Restaurar Joc
+      </button>
+
+      <button type="button" class="btn btn-sm btn-secondary" id="soundToggleBtn" title="Activa o desactiva els efectes de so">
+        🔊 So: ON
+      </button>
+      <button type="button" class="btn btn-sm btn-secondary" id="openReportBtn" title="Obre el resum d'avaluació de l'alumnat">
+        📊 Informe
+      </button>
+      <button type="button" class="btn btn-secondary" id="openHelpBtn">
+        📖 Regles
+      </button>
+    </div>
+  </header>
+
+  <nav class="level-nav" aria-label="Selector d'activitats i escenaris">
+    <!-- NIVELL 1: MENÚ PRINCIPAL (FASES D'APRENENTATGE) -->
+    <div class="nav-tier nav-tier-main">
+      <div class="nav-tier-heading">
+        <span class="nav-tier-pill main-menu-pill">📁 MENÚ PRINCIPAL · FASES</span>
+      </div>
+      <div class="phase-selector-bar" id="phaseTabs" role="tablist">
+        <!-- Generat dinàmicament per app.js -->
+      </div>
+    </div>
+
+    <!-- NIVELL 2: SUBMENÚ (MISSIONS I CONTINGUTS DE LA FASE ACTIVA) -->
+    <div class="nav-tier nav-tier-sub">
+      <div class="submenu-panel">
+        <div class="submenu-heading">
+          <span class="nav-tier-pill submenu-pill" id="submenuHeaderTag">📍 SUBMENÚ · MISSIONS:</span>
+        </div>
+        <div class="sublevel-selector-bar" id="sublevelTabs">
+          <!-- Generat dinàmicament per app.js -->
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="workspace" id="mainWorkspace">
+    <!-- Vista d'Inici i Tutorial Interactiu -->
+    <section id="homeTutorialView" class="home-tutorial-view">
+      <div class="home-hero">
+        <div class="hero-tactical-tag">UNITAT DE RESCAT FORESTAL · AMBIT TECNOLÒGIC</div>
+        <h1 class="hero-title">PYROS: LA PROPAGACIÓ DEL FOC</h1>
+        <p class="hero-desc">
+          Aprèn la dinàmica dels incendis forestals mitjançant la modelització matemàtica i algorísmica. 
+          Abans de començar les operacions, completa el <strong>Mini-Tutorial Interactiu</strong> per dominar les regles fonamentals!
+        </p>
+      </div>
+
+      <!-- Bloc Interactiu del Mini-Tutorial d'Inici -->
+      <div class="home-tutorial-panel">
+        <div class="tutorial-tabs-header">
+          <span class="tut-label">🎓 Mini-Tutorial Interactiu d'Entrenament (Abans de Missió 1):</span>
+          <div class="tut-lesson-selector" role="tablist">
+            <button type="button" class="tut-lesson-btn active" data-lesson="orthogonal">
+              1. Propagació del Foc (🔥)
+            </button>
+            <button type="button" class="tut-lesson-btn" data-lesson="thinking">
+              2. Pintar per Pensar (🖌️)
+            </button>
+            <button type="button" class="tut-lesson-btn" data-lesson="solving">
+              3. Resoldre & Simular (🎯)
+            </button>
+          </div>
+        </div>
+
+        <div class="tutorial-interactive-body">
+          <div class="tut-explanation">
+            <h3 id="tutLessonTitle">1. La Regla Ortogonal del Foc (Pas a Pas)</h3>
+            <div id="tutLessonDesc" class="tut-text">
+              <p>El foc s'expandeix cada hora a les <strong>4 caselles veïnes ortogonals</strong>: Nord (↑), Sud (↓), Est (→) i Oest (←).</p>
+              <div class="tut-alert">
+                <strong>⚠️ REGLA D'OR:</strong> El foc <strong>MAI</strong> s'estén en diagonal! A l'hora 1 forma una <em>creu</em> (+) de 4 nous arbres cremats, i a l'hora 2 forma un <em>rombe</em> (distància de Manhattan).
+              </div>
+            </div>
+
+            <div class="tut-step-actions" id="homeTutActionRow">
+              <!-- Controls per a la lliçó 1 (Simulació pas a pas del foc) -->
+              <div id="tutControlsOrthogonal" class="tut-controls-group">
+                <button type="button" class="btn btn-primary" id="homeTutNextStepBtn">
+                  🔥 Avançar +1 Hora (Simular)
+                </button>
+                <button type="button" class="btn btn-secondary" id="homeTutResetBtn">
+                  🔄 Reiniciar
+                </button>
+                <span class="tut-step-counter" id="homeTutStepBadge">Hora: <strong>0h</strong></span>
+                <button type="button" class="btn btn-outline" id="toLesson2Btn">
+                  Següent: 2. Pintar per Pensar ➔
+                </button>
+              </div>
+
+              <!-- Controls per a la lliçó 2 (Pintar per Pensar interactiu) -->
+              <div id="tutControlsThinking" class="tut-controls-group" hidden>
+                <button type="button" class="btn btn-primary" id="homeTutCheckDrawingBtn">
+                  🔍 Comprovar el meu dibuix
+                </button>
+                <button type="button" class="btn btn-secondary" id="homeTutClearDrawingBtn">
+                  🔄 Netejar dibuix
+                </button>
+                <button type="button" class="btn btn-outline" id="toLesson3Btn">
+                  Següent: 3. Resoldre el Repte ➔
+                </button>
+              </div>
+
+              <!-- Controls per a la lliçó 3 (Resoldre el Repte & Simulació) -->
+              <div id="tutControlsSolving" class="tut-controls-group" hidden>
+                <button type="button" class="btn btn-primary" id="homeTutSimUnlockBtn">
+                  ▶ Simular Desbloqueig
+                </button>
+                <button type="button" class="btn btn-primary btn-success-mario" id="homeTutStartMissionBtn">
+                  🚀 Començar Missió 1.1: La Creu ➔
+                </button>
+              </div>
+            </div>
+
+            <div class="home-tut-feedback-box" id="homeTutFeedbackBox" hidden></div>
+
+            <div class="tut-tip-note" id="homeTutTipNote">
+              💡 Fes clic a <strong>«Avançar +1 Hora»</strong> per veure com el foc s'expandeix ortogonalment sense tocar les diagonals!
+            </div>
+          </div>
+
+          <div class="tut-playground">
+            <div class="tut-grid-container" id="homeTutGrid" role="grid" aria-label="Simulador de tutorial">
+              <!-- Generat dinàmicament per app.js -->
+            </div>
+            <div class="tut-legend-quick" id="homeTutLegend">
+              <span><span class="dot-legend dot-tree"></span> Bosc viu</span>
+              <span><span class="dot-legend dot-fire"></span> Foc actiu</span>
+              <span id="homeTutLegendPred"><span class="dot-legend dot-stamp-fire">🔥</span> Dibuix alumne</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Targetes de les 4 Regles Fonamentals per a la Missió 1 -->
+      <div class="home-rules-grid">
+        <article class="home-rule-card">
+          <div class="rule-icon-box">➕</div>
+          <h4>1. Contacte Ortogonal</h4>
+          <p>El foc necessita contacte directe amunt, avall, esquerra o dreta. Mai creua vèrtexs en diagonal.</p>
+        </article>
+
+        <article class="home-rule-card">
+          <div class="rule-icon-box">🖌️</div>
+          <h4>2. Pintar per Pensar</h4>
+          <p>No esperis que la màquina et doni la solució: primer fas les teves hipòtesis dibuixant als borradors de prova!</p>
+        </article>
+
+        <article class="home-rule-card">
+          <div class="rule-icon-box">🔒</div>
+          <h4>3. Simulació Desbloquejable</h4>
+          <p>El simulador automàtic està bloquejat d'inici: has de deduir la taula i validar-la per veure l'animació!</p>
+        </article>
+
+        <article class="home-rule-card">
+          <div class="rule-icon-box">⭐</div>
+          <h4>4. Diploma Competencial</h4>
+          <p>Comences amb 100 punts. Resol amb el mínim d'errors per aconseguir la màxima qualificació: <strong>AE</strong>.</p>
+        </article>
+      </div>
+
+      <div class="home-start-footer">
+        <button type="button" class="btn btn-primary btn-lg" id="homeStartMissionBtn">
+          🚀 Començar Missió 1.1: La Creu
+        </button>
+        <button type="button" class="btn btn-secondary" id="homeViewRulesBtn">
+          📖 Consultar totes les regles detallades
+        </button>
+      </div>
+    </section>
+
+    <!-- Vista de Coneixements Previs i Regles -->
+    <section id="theoryView" class="theory-view" hidden>
+      <div class="theory-grid">
+        <article class="card theory-card">
+          <div class="card-badge">Metodologia</div>
+          <h2>🧠 1. Pintar per Pensar (Abans de Simular!)</h2>
+          <p>En aquesta activitat <strong>el simulador no et regala la resposta</strong>: està bloquejat fins que resols el repte! Igual que en el dossier en paper, el teu objectiu és:</p>
+          <ul class="concept-list">
+            <li>
+              <strong>1. Fes servir els 3 Borradors de Prova (Prova 1, 2 i 3):</strong>
+              Pinta sobre les caselles amb els pinzells (🔥 Foc, 💧 Aigua, 🟢 Salvat o els números d'hora <code>1️⃣..5️⃣</code>) per seguir pas a pas l'expansió.
+            </li>
+            <li>
+              <strong>2. Comprova el teu dibuix:</strong>
+              El botó <em>«✓ Comprovar el meu dibuix»</em> revisa si les caselles que has pintat compleixen les regles ortogonals i t'avisa si t'has deixat algun arbre o has pintat en diagonal.
+            </li>
+            <li>
+              <strong>3. Desbloqueja la Simulació:</strong>
+              Un cop superat el repte, s'obre el simulador automàtic perquè puguis reproduir l'animació hora a hora i verificar el teu raonament!
+            </li>
+          </ul>
+        </article>
+
+        <article class="card theory-card">
+          <div class="card-badge">Regles Bàsiques</div>
+          <h2>🔥 2. Foc, Aigua, Carreteres i Cases</h2>
+          <div class="legend-showcase">
+            <div class="legend-item">
+              <span class="cell-preview cell-fire">🔥</span>
+              <div>
+                <strong>Foc (Arbre cremat)</strong>
+                <p>S'expandeix cada hora a dalt, baix, esquerra i dreta (mai en diagonal). Cada foc inicial ja compta com a 1 arbre cremat.</p>
+              </div>
+            </div>
+            <div class="legend-item">
+              <span class="cell-preview cell-water-origin">💧</span>
+              <div>
+                <strong>Aigua: 🔵 Blau · 🟢 Verd · 🔴 Vermell</strong>
+                <p>Té prioritat en cas d'empat amb el foc! Blau = origen (salvat), Verd = arbre salvat, Vermell = foc apagat tard (ja cremat).</p>
+              </div>
+            </div>
+            <div class="legend-item">
+              <span class="cell-preview cell-road"></span>
+              <div>
+                <strong>Carretera (⬛) i Casa (🏠)</strong>
+                <p>Les carreteres bloquegen el pas. Les cases s'han de protegir a tota costa!</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card theory-card">
+          <div class="card-badge">Noves Ampliacions</div>
+          <h2>🌪️ 3. Vent, Vegetació, Canals i Tallafocs</h2>
+          <div class="legend-showcase">
+            <div class="legend-item">
+              <span class="cell-preview cell-wind">🌬️</span>
+              <div>
+                <strong>Efecte del Vent (Activitat 6)</strong>
+                <p>El foc avança <strong>2 caselles/h</strong> a favor del vent, <strong>1 casella/h</strong> en perpendicular i <strong>0 caselles</strong> a contravent!</p>
+              </div>
+            </div>
+            <div class="legend-item">
+              <span class="cell-preview cell-dense-tree">🌲</span>
+              <div>
+                <strong>Alzinar Dens (🌲 2h) vs. Matollar Sec (🌾 1h)</strong>
+                <p>El matollar sec (🌾) funciona exactament igual que els arbres normals (crema en 1 sola hora). En canvi, l'alzinar dens (🌲) necessita <strong>2 hores</strong> seguides de foc per cremar-se (1a hora s'escalfa <code>♨️</code>, 2a hora crema <code>🔥</code>).</p>
+              </div>
+            </div>
+            <div class="legend-item">
+              <span class="cell-preview cell-river">🌊</span>
+              <div>
+                <strong>Canal d'Aigua (🌊) i Tallafoc de Llenyataire (🪓)</strong>
+                <p>Pel canal l'aigua corre a <strong>2 caselles/h</strong>. Amb la destral <code>🪓</code> pots talar arbres per crear barreres tallafocs!</p>
+              </div>
+            </div>
+          </div>
+          <div class="theory-cta">
+            <button type="button" class="btn btn-primary" id="startFirstActivityBtn">
+              Començar Activitat 1.1 →
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Vista Interactiva d'Activitats de Pyros -->
+    <div id="activityView" class="activity-layout">
+      <!-- Columna Esquerra: Tauler de Dibuix, Proves i Simulador -->
+      <section class="panel board-panel" aria-labelledby="scenarioTitle">
+        <div class="panel-header">
+          <div>
+            <span class="activity-tag" id="scenarioTag">Activitat 1 · Escenari 1</span>
+            <h2 id="scenarioTitle">Títol de l'escenari</h2>
+          </div>
+          <div class="header-badges">
+            <button type="button" class="btn btn-sm btn-tutorial-pulse" id="openComponentTutorialBtn" title="Mostra el mini-tutorial interactiu del component">
+              🎓 Tutorial Component
+            </button>
+            <div class="wind-badge" id="windBadge" hidden>
+              <span>🌬️ Vent:</span>
+              <strong id="windDirectionText">Calma</strong>
+            </div>
+            <div class="hour-badge" aria-live="polite">
+              <span class="hour-label" id="boardModeLabel">Mode Pensar i Pintar</span>
+              <strong id="currentHourDisplay">Mapa de treball</strong>
+            </div>
+            <div class="level-stepper-controls">
+              <button type="button" class="btn btn-sm btn-outline stepper-btn" id="quickPrevLevelBtn" title="Nivell anterior">◀</button>
+              <button type="button" class="btn btn-sm btn-outline stepper-btn" id="quickNextLevelBtn" title="Nivell següent">▶</button>
+            </div>
+          </div>
+        </div>
+
+        <p class="scenario-description" id="scenarioDescription"></p>
+
+        <!-- Pestanyes de les 3 Graelles de Prova (com al dossier PDF!) + Vista Simulació -->
+        <div class="scratchpad-bar" id="scratchpadBar">
+          <div class="scratchpad-tabs" role="tablist" aria-label="Borradors de prova">
+            <button type="button" class="scratch-tab active" data-slot="0">📝 Prova 1</button>
+            <button type="button" class="scratch-tab" data-slot="1">📝 Prova 2</button>
+            <button type="button" class="scratch-tab" data-slot="2">📝 Prova 3</button>
+            <button type="button" class="scratch-tab sim-tab-btn" id="switchToSimViewBtn" disabled title="Resol primer l'exercici per desbloquejar la simulació">
+              🔒 Vista Simulació
+            </button>
+          </div>
+          <div class="scratchpad-actions">
+            <button type="button" class="btn btn-sm btn-outline" id="cloneSlotBtn" title="Copia el dibuix de la Prova anterior a aquesta">
+              📋 Copiar Prova anterior
+            </button>
+          </div>
+        </div>
+
+        <!-- Barra d'eines per Pintar i Pensar -->
+        <div class="board-toolbar" id="boardToolbar">
+          <!-- Eines de Pintura de l'Alumne -->
+          <div id="drawingPredictionBanner" class="prediction-toolbar">
+            <div class="prediction-controls">
+              <span class="mode-label" id="brushInstructionText">
+                🖌️ <strong>Estoig per pintar i comptar sobre el mapa:</strong>
+              </span>
+              <div class="brush-selector" id="studentBrushes">
+                <button type="button" class="brush-btn" data-brush="place_water" id="brushPlaceWaterBtn" title="Ubica la gota d'aigua sobre el mapa">💧 Ubicar Aigua</button>
+                <button type="button" class="brush-btn" data-brush="place_axe" id="brushPlaceAxeBtn" title="Tala un arbre per crear un tallafoc">🪓 Talar Tallafoc</button>
+                <button type="button" class="brush-btn active" data-brush="pred_fire" title="Marca casella com a arbre cremat pel foc">🔥 Foc</button>
+                <button type="button" class="brush-btn" data-brush="h1" title="Marca que el foc hi arriba a la 1a hora">1️⃣ H1</button>
+                <button type="button" class="brush-btn" data-brush="h2" title="Marca que el foc hi arriba a la 2a hora">2️⃣ H2</button>
+                <button type="button" class="brush-btn" data-brush="h3" title="Marca que el foc hi arriba a la 3a hora">3️⃣ H3</button>
+                <button type="button" class="brush-btn" data-brush="h4" title="Marca que el foc hi arriba a la 4a hora">4️⃣ H4</button>
+                <button type="button" class="brush-btn" data-brush="h5" title="Marca que el foc hi arriba a la 5a hora">5️⃣ H5</button>
+                <button type="button" class="brush-btn" data-brush="pred_water" title="Pinta arbre salvat per l'aigua">🟢 Salvat</button>
+                <button type="button" class="brush-btn" data-brush="pred_late" title="Pinta foc apagat tard per l'aigua">🔴 Tard</button>
+                <button type="button" class="brush-btn" data-brush="eraser" title="Esborra la marca d'una casella">🧹 Goma</button>
+                <button type="button" class="btn btn-sm btn-outline" id="clearDrawingBtn" title="Neteja tot el dibuix d'aquesta prova">✕ Netejar</button>
+              </div>
+            </div>
+            <div class="prediction-actions">
+              <span class="painted-count" id="paintedCountBadge">Cremats marcats: <strong>0</strong></span>
+              <button type="button" class="btn btn-sm btn-primary" id="verifyDrawingBtn">
+                🔍 Comprovar dibuix
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contenidor de la Graella -->
+        <div class="grid-wrapper">
+          <div id="gridContainer" class="grid-container" role="grid" aria-label="Mapa de propagació del foc"></div>
+        </div>
+
+        <!-- Comptadors en temps real -->
+        <div class="metrics-bar" aria-label="Estadístiques del tauler">
+          <div class="metric-item metric-fire">
+            <span class="metric-icon">🔥</span>
+            <div>
+              <span class="metric-label" id="metricBurnedLabel">Cremats (Foc + Pintats)</span>
+              <strong id="metricBurned">0</strong>
+            </div>
+          </div>
+          <div class="metric-item metric-saved">
+            <span class="metric-icon">💧</span>
+            <div>
+              <span class="metric-label" id="metricSavedLabel">Salvats (Aigua + Pintats)</span>
+              <strong id="metricSaved">0</strong>
+            </div>
+          </div>
+          <div class="metric-item metric-tree">
+            <span class="metric-icon">🌳</span>
+            <div>
+              <span class="metric-label">Bosc restant</span>
+              <strong id="metricIntact">0</strong>
+            </div>
+          </div>
+          <div class="metric-item metric-house" id="metricHouseBox" hidden>
+            <span class="metric-icon">🏠</span>
+            <div>
+              <span class="metric-label">Cases segures</span>
+              <strong id="metricHouses">0 / 0</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Controls del Simulador Temporal (Bloquejat fins a resoldre l'exercici!) -->
+        <div class="sim-controls" id="simControlsWrapper">
+          <div class="sim-lock-overlay" id="simLockOverlay">
+            <span>🔒 <strong>Simulació bloquejada mentre resols el repte:</strong> Pinta i calcula la teva resposta a la dreta. Un cop superat el repte, es desbloquejarà el simulador per comprovar l'animació!</span>
+          </div>
+          <div class="sim-buttons">
+            <button type="button" class="btn btn-icon" id="resetSimBtn" title="Torna a l'inici (Hora 0)">
+              ⏮ Inici
+            </button>
+            <button type="button" class="btn btn-icon" id="prevStepBtn" title="Retrocedeix 1 hora">
+              ⏪ -1h
+            </button>
+            <button type="button" class="btn btn-primary btn-play" id="playPauseBtn">
+              ▶ Simular evolució
+            </button>
+            <button type="button" class="btn btn-icon" id="nextStepBtn" title="Avança 1 hora">
+              +1h ⏩
+            </button>
+          </div>
+          <div class="sim-Timeline">
+            <label for="hourSlider" class="sr-only">Línia de temps per hores</label>
+            <input type="range" id="hourSlider" min="0" max="5" value="0" step="1">
+            <div class="timeline-ticks" id="timelineTicks"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Columna Dreta: Panell d'Exercici Autocorregible i Preguntes de Raonament -->
+      <aside class="panel assessment-panel" aria-labelledby="assessmentHeading">
+        <div class="panel-header">
+          <div>
+            <span class="activity-tag">Pensament Algorísmic · Autocorrecció</span>
+            <h2 id="assessmentHeading">Resol el repte</h2>
+          </div>
+          <span class="status-pill" id="levelStatusBadge">Pendent</span>
+        </div>
+
+        <form id="assessmentForm" novalidate>
+          <div id="exerciseContent" class="exercise-content">
+            <!-- Contingut dinàmic segons el nivell -->
+          </div>
+
+          <div class="assessment-actions" id="assessmentActions">
+            <button type="submit" class="btn btn-success" id="checkAnswerBtn">
+              ✓ Comprovar resposta i desbloquejar simulació
+            </button>
+            <button type="button" class="btn btn-secondary" id="hintBtn">
+              💡 Pista de raonament
+            </button>
+          </div>
+        </form>
+
+        <div id="feedbackBox" class="feedback-box" role="status" aria-live="polite" hidden></div>
+        <div id="hintBox" class="hint-box" hidden></div>
+
+        <div class="pedagogical-note" id="pedagogicalNote"></div>
+      </aside>
+    </div>
+
+    <!-- Vista d'Impressió (oculta en pantalla, visible en imprimir Fitxa de 3 graelles) -->
+    <section id="printableWorksheet" class="printable-worksheet" aria-hidden="true"></section>
+  </main>
+
+  <!-- Modal d'Ajuda / Regles amb closedby="any" seguint modern-web-guidance -->
+  <dialog id="helpDialog" closedby="any" aria-labelledby="helpDialogTitle" class="modal-dialog">
+    <div class="modal-header">
+      <h2 id="helpDialogTitle">📖 Guia completa de regles i mecàniques</h2>
+      <form method="dialog">
+        <button type="submit" class="btn-close" aria-label="Tancar finestra">✕</button>
+      </form>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section">
+        <h3>1. Com es resol cada repte? (Pintar per pensar)</h3>
+        <ul>
+          <li>Fes servir les pestanyes <strong>📝 Prova 1, Prova 2 i Prova 3</strong> com a esborranys per pintar amb els pinzells (<code>🔥 Foc</code>, <code>1️⃣..5️⃣ Hores</code>, <code>🟢 Salvat</code>).</li>
+          <li>Prem <strong>«🔍 Comprovar dibuix»</strong> per validar si has pintat bé la propagació, i respon les preguntes del panell dret.</li>
+          <li>Quan superis el repte, es desbloquejarà la <strong>Vista Simulació</strong> per veure l'animació completa.</li>
+        </ul>
+      </div>
+      <div class="modal-section">
+        <h3>2. Regles del Foc (🔥) i l'Aigua (💧)</h3>
+        <ul>
+          <li>El foc i l'aigua es propaguen cada hora a les 4 caselles ortogonals (dalt, baix, esquerra, dreta). <strong>Mai en diagonal!</strong></li>
+          <li>Si el foc i l'aigua arriben a la mateixa hora a una casella, <strong>l'aigua té prioritat</strong> i salva l'arbre (🟢).</li>
+        </ul>
+      </div>
+      <div class="modal-section">
+        <h3>3. Noves mecàniques d'ampliació (Activitats 6, 7, 8 i 9)</h3>
+        <ul>
+          <li>🌬️ <strong>Vent:</strong> El foc avança <strong>2 caselles/h</strong> en la direcció del vent, 1 en perpendicular i <strong>0 a contravent</strong>.</li>
+          <li>🌾 <strong>Matollar sec (1h):</strong> Funciona exactament igual que els arbres normals (crema en 1 sola hora).</li>
+          <li>🌲 <strong>Alzinar dens (2h):</strong> Resisteix 1 hora escalfant-se (<code>♨️</code>) i crema a la 2a hora d'exposició.</li>
+          <li>🌊 <strong>Canal de reg:</strong> L'aigua hi viatja al doble de velocitat (<strong>2 caselles/h</strong>).</li>
+          <li>🪓 <strong>Tallafocs:</strong> Tala arbres seleccionats a l'inici per crear barreres artificials.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <form method="dialog">
+        <button type="submit" class="btn btn-primary">Entesos!</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Modal Briefing Interactiu del Nou Component (Abans de començar la missió) -->
+  <dialog id="componentTutorialModal" class="modal-dialog tutorial-briefing-modal" closedby="any" aria-labelledby="compTutTitle">
+    <div class="modal-header tutorial-modal-header">
+      <div class="tut-modal-badge-group">
+        <span class="component-badge" id="compTutBadge">✨ NOU ELEMENT</span>
+        <span class="briefing-tactical-chip">🎓 BRIEFING TÀCTIC OBLIGATORI</span>
+      </div>
+      <h2 id="compTutTitle" class="tutorial-modal-title">Títol del Tutorial</h2>
+      <button type="button" class="btn-close" id="closeComponentTutorialModalBtn" aria-label="Tancar tutorial">✕</button>
+    </div>
+    <div class="modal-body tutorial-modal-body">
+      <div class="component-tutorial-text" id="compTutText">
+        <!-- Text descriptiu de la regla -->
+      </div>
+      <div class="component-tutorial-demo-box">
+        <div class="demo-grid-wrapper">
+          <div id="compTutGrid" class="comp-demo-grid"></div>
+        </div>
+        <div class="demo-controls-bar">
+          <button type="button" class="btn btn-primary" id="compTutStepBtn">▶ Simular Comportament</button>
+          <button type="button" class="btn btn-secondary" id="compTutResetBtn">🔄 Reiniciar</button>
+          <span class="tut-step-counter" id="compTutStepBadge">Hora: <strong>0h</strong></span>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer tutorial-modal-footer">
+      <p class="tut-footer-hint">💡 Fes servir el simulador superior per observar com funciona aquest nou component abans d'anar al tauler.</p>
+      <button type="button" class="btn btn-primary btn-lg" id="startMissionFromModalBtn">
+        ✓ Entès! Començar la Missió ➔
+      </button>
+    </div>
+  </dialog>
+
+  <!-- Notificació Flotant de Missió Bloquejada / Avisos -->
+  <div id="pyrosToastNotification" class="pyros-toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Modal d'Informe d'Avaluació per a l'Alumnat / Docent -->
+  <dialog id="reportDialog" closedby="any" aria-labelledby="reportDialogTitle" class="modal-dialog">
+    <div class="modal-header">
+      <h2 id="reportDialogTitle">📊 Informe d'Avaluació i Progrés de l'Alumne</h2>
+      <form method="dialog">
+        <button type="submit" class="btn-close" aria-label="Tancar finestra">✕</button>
+      </form>
+    </div>
+    <div class="modal-body">
+      <div class="field-group">
+        <label for="studentNameInput">Nom i cognoms de l'alumne/a:</label>
+        <input type="text" id="studentNameInput" class="answer-input" style="max-width:100%" placeholder="Ex: Maria Puig i Vila">
+      </div>
+      <div id="reportSummaryContent" class="report-summary-content" style="margin-top:0.8rem;">
+        <!-- Generat dinàmicament -->
+      </div>
+    </div>
+    <div class="modal-footer" style="display:flex; justify-content:space-between; align-items:center;">
+      <button type="button" class="btn btn-outline" id="printReportBtn">🖨️ Imprimir / Guardar PDF</button>
+      <form method="dialog">
+        <button type="submit" class="btn btn-primary">Tancar</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Modal del Diploma Oficial de Pyros -->
+  <div id="diploma-modal" class="modal-backdrop" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="diploma-main-title">
+    <div class="diploma-wrapper">
+      <div class="diploma-actions-bar no-print">
+        <button type="button" id="btn-print-diploma" class="btn btn-print">🖨️ Imprimir Diploma / Desar en PDF</button>
+        <button type="button" id="btn-restart-from-diploma" class="btn btn-secondary">🔄 Nova Partida</button>
+        <button type="button" id="btn-close-diploma" class="btn btn-secondary">✕ Tancar</button>
+      </div>
+
+      <div id="printable-diploma" class="diploma-card">
+        <div class="diploma-border-inner">
+          <div class="diploma-header">
+            <div class="diploma-logos">
+              <div class="dept-logo">🌲 DEPARTAMENT DE TECNOLOGIA I DIGITALITZACIÓ</div>
+              <div class="inst-tag">PROJECTE PYROS · PROPAGACIÓ DEL FOC</div>
+            </div>
+            <h1 id="diploma-main-title" class="diploma-main-title">DIPLOMA OFICIAL D'ALGORÍSMICA I SIMULACIÓ</h1>
+            <div class="diploma-subtitle">ACREDITACIÓ DE COMPETÈNCIA EN MODELITZACIÓ DE SISTEMES I PROPAGACIÓ DISCRETA</div>
+          </div>
+
+          <div class="diploma-body">
+            <p class="diploma-awarded-text">S'atorga el present reconeixement oficial de mèrit a l'alumne/a:</p>
+            <h2 id="diploma-student-name" class="diploma-student-name">Nom de l'Alumne</h2>
+            <div class="diploma-student-group">Grup / Curs: <strong id="diploma-student-curs">2n ESO A</strong></div>
+
+            <p class="diploma-statement">
+              Per haver analitzat i modelitzat amb èxit la dinàmica de propagació d'incendis forestals, 
+              aplicant amb rigor les regles de contacte ortogonal, la prioritat d'extinció de l'aigua, 
+              l'acció asimètrica dels vectors de vent, el retard de combustió en vegetació densa i canals de reg, 
+              i la creació preventiva de tallafocs mitjançant el raonament algorísmic i la deducció pas a pas.
+            </p>
+
+            <!-- Resum de resultats i Qualificació Competencial -->
+            <div class="diploma-metrics-grid">
+              <div class="metric-item">
+                <div class="metric-label">Reptes Superats</div>
+                <div id="diploma-quiz-val" class="metric-val">0 / 12 (0%)</div>
+              </div>
+              <div class="metric-item">
+                <div class="metric-label">Errors Comesos</div>
+                <div id="diploma-errors-val" class="metric-val">0</div>
+              </div>
+              <div class="metric-item">
+                <div class="metric-label">Pistes Sol·licitades</div>
+                <div id="diploma-hints-val" class="metric-val">0</div>
+              </div>
+              <div class="metric-item grade-box">
+                <div class="metric-label">QUALIFICACIÓ COMPETENCIAL</div>
+                <div id="diploma-grade-badge" class="grade-badge grade-ae">AE</div>
+                <div id="diploma-grade-desc" class="grade-desc">Assoliment Excel·lent</div>
+                <div id="diploma-grade-num" class="grade-num">Nota: 10 / 10 (100 pts)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="diploma-footer">
+            <div class="diploma-meta">
+              <div>Data d'emissió: <strong id="diploma-date">--</strong></div>
+              <div class="diploma-hash">Codi Verificació: <strong id="diploma-code">PYROS-2026-FOC-0000</strong></div>
+            </div>
+            <div class="diploma-signatures">
+              <div class="sig-box">
+                <div class="sig-line"></div>
+                <span>El/La Professor/a de Tecnologia</span>
+              </div>
+              <div class="sig-box">
+                <div class="sig-line"></div>
+                <span>L'Alumne/a Investigador/a</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
