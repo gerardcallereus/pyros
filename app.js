@@ -1056,7 +1056,7 @@ function isScenarioUnlocked(index) {
   if (state.isTeacherMode) return true;
   if (index === 0) return true;
   const prevSc = state.scenarios[index - 1];
-  return Boolean(prevSc && state.completedIds.has(prevSc.id));
+  return Boolean(prevSc && (state.completedIds.has(prevSc.id) || prevSc.unlockedByDefault || prevSc.type === 'guided_example'));
 }
 
 /**
@@ -1294,7 +1294,7 @@ function renderTabs() {
     nextBtn.type = 'button';
     nextBtn.className = 'sublevel-chip stepper-chip';
     const currentSc = getCurrentScenario();
-    const isCurrentCompleted = currentSc ? (state.completedIds.has(currentSc.id) || state.isTeacherMode) : false;
+    const isCurrentCompleted = currentSc ? (state.completedIds.has(currentSc.id) || state.isTeacherMode || currentSc.unlockedByDefault || currentSc.type === 'guided_example') : false;
     
     if (!isCurrentCompleted) {
       nextBtn.classList.add('locked');
@@ -1342,9 +1342,12 @@ function goToPrevLevel() {
 
 function goToNextLevel() {
   const currentSc = getCurrentScenario();
-  if (currentSc && !state.completedIds.has(currentSc.id) && !state.isTeacherMode) {
+  if (currentSc && !state.completedIds.has(currentSc.id) && !state.isTeacherMode && !currentSc.unlockedByDefault && currentSc.type !== 'guided_example') {
     showLockedToast("⚠️ Has de resoldre i validar aquest repte abans d'avançar al següent nivell!");
     return;
+  }
+  if (currentSc && (currentSc.unlockedByDefault || currentSc.type === 'guided_example')) {
+    markCompleted(currentSc.id);
   }
   if (state.currentScenarioIndex < state.scenarios.length - 1) {
     selectScenario(state.currentScenarioIndex + 1);
@@ -1384,8 +1387,9 @@ function selectScenario(index) {
     }
   }
 
-  if (sc.unlockedByDefault) {
+  if (sc.unlockedByDefault || sc.type === 'guided_example') {
     state.viewMode = 'sim';
+    state.completedIds.add(sc.id);
   } else {
     state.viewMode = 'scratch';
   }
@@ -1899,7 +1903,7 @@ function renderScenarioHeader() {
   }
   const quickNextBtn = document.getElementById('quickNextLevelBtn');
   if (quickNextBtn) {
-    const isCompleted = state.completedIds.has(sc.id) || state.isTeacherMode;
+    const isCompleted = state.completedIds.has(sc.id) || state.isTeacherMode || sc.unlockedByDefault || sc.type === 'guided_example';
     const isLast = state.currentScenarioIndex === state.scenarios.length - 1;
     quickNextBtn.disabled = !isCompleted && !isLast;
     quickNextBtn.innerHTML = !isCompleted && !isLast ? '🔒' : (isLast ? '🎓' : '▶');
@@ -2555,10 +2559,15 @@ function renderExercisePanel() {
     `;
   } else if (sc.type === 'guided_example') {
     actionsBar.style.display = 'none';
-    statusBadge.textContent = 'Exemple guiat';
+    markCompleted(sc.id);
+    statusBadge.textContent = '✓ Exemple Comprès';
+    statusBadge.className = 'status-pill completed';
     content.innerHTML = `
       <div class="card" style="background: var(--bg-subtle); padding: 1.1rem; border: 2.5px solid #cbd5e1; border-radius: var(--radius-md);">
         <h3 style="margin-top:0; color:#1e293b; font-size:1.05rem;">📘 Exemple guiat pas a pas (Pàg. 10)</h3>
+        <p style="font-size:0.92rem; color:#475569; margin-bottom:0.75rem;">
+          Aquest escenari és un <strong>exemple il·lustratiu</strong> amb la simulació desbloquejada per observar com actua la prioritat de l'aigua en un cas real:
+        </p>
         <ol class="concept-list" style="padding-left:1.2rem; font-size:0.92rem; line-height:1.55; color:#334155;">
           <li><strong>1a Hora:</strong> 2 focs (🔥) i 1 gota d’aigua d’origen (🔵).</li>
           <li><strong>2a Hora:</strong> L’aigua apaga el foc superior (🔴) i salva l’arbre dret (🟢) perquè té prioritat en empatar amb el foc.</li>
@@ -2568,7 +2577,20 @@ function renderExercisePanel() {
           📊 <strong>Balanç final:</strong> 4 arbres cremats (🔴) i 3 salvats (1 🔵 + 2 🟢).
         </div>
       </div>
+      <div style="margin-top:1.1rem;">
+        <button type="button" class="btn btn-primary btn-lg" id="nextFromGuidedExampleBtn" style="width:100%; font-weight:800; font-size:1rem; box-shadow: 0 4px 0 #991b1b, 0 5px 0 #1e293b;">
+          🚀 Continuar al Repte 2.1: Decisió A4 vs B5 ➔
+        </button>
+      </div>
     `;
+
+    const nextGuidedBtn = document.getElementById('nextFromGuidedExampleBtn');
+    if (nextGuidedBtn) {
+      nextGuidedBtn.addEventListener('click', () => {
+        markCompleted(sc.id);
+        goToNextLevel();
+      });
+    }
   } else if (sc.type === 'act2_optimal_water') {
     actionsBar.style.display = 'flex';
     const saved = state.savedInputs[sc.id] || { hypA4: '', coord: '', burned: '' };
