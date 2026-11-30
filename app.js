@@ -355,21 +355,21 @@ function buildScenarios() {
     },
     {
       id: 'act2',
-      shortTitle: '🎯 2. Decisió A4 vs B5',
+      shortTitle: '🎯 2. Decisió A4 vs B5/C5',
       tag: 'Repte 2 · Salvem els arbres (Pàg. 10)',
-      title: 'Decisió Estratègica: Comparativa A4 vs B5',
-      description: 'Usa la «Prova 1» per provar de posar l’aigua a A4 i pintar què passa, i la «Prova 2» per provar B5. Quin és el punt òptim?',
+      title: 'Decisió Estratègica: Comparativa A4 vs B5/C5',
+      description: 'Usa la «Prova 1» per provar de posar l’aigua a A4 i pintar què passa, i la «Prova 2» per provar B5 o C5. Quin és el punt òptim?',
       type: 'act2_optimal_water',
       wind: 'none',
       maxHours: 10,
       allowWaterPlacement: true,
       maxWaterDrops: 1,
       initialGrid: gridAct2,
-      optimalCoord: 'B5',
-      optimalBurned: 8,
+      optimalCoord: 'C5',
+      optimalBurned: 7,
       hypothesisA4Burned: 17,
-      hint: 'Si poses l’aigua a A4 (Prova 1), el foc baixa per B5 i crema 17 arbres abans que l’aigua doni la volta per dalt. Si la poses a B5 (Prova 2), talles tota la part inferior i l’aigua puja per la columna E fins a C3, deixant que només es cremin 8 arbres!',
-      pedagogicalNote: '<strong>Avaluació d’hipòtesis alternatives:</strong> Comparar <code>A4 (17 cremats)</code> contra <code>B5 (8 cremats)</code> demostra per què cal analitzar l’estructura global del graf i els cicles abans de decidir.'
+      hint: 'Si poses l’aigua a A4 (Prova 1), el foc baixa per B5 i crema 17 arbres abans que l’aigua doni la volta per dalt. Si la poses a B5, es cremen 8 arbres. I si la poses a C5, encara és més eficient: només es cremen 7 arbres perquè l’aigua guanya C2 per prioritat hidràulica!',
+      pedagogicalNote: '<strong>Avaluació d’hipòtesis alternatives:</strong> A <code>A4</code> es cremen 17 arbres. Col·locar l’aigua a <code>B5</code> redueix els cremats a 8, i la posició òptima <code>C5</code> aconsegueix el mínim absolut de <strong>7 arbres cremats</strong> (salvant-ne 18 pel desplaçament ràpid cap a C2).'
     },
     {
       id: 'act3',
@@ -1845,9 +1845,9 @@ function configureBrushesForScenario(sc) {
     });
     defaultBrush = 'h1';
   } else if (sc.id === 'act2') {
-    // Activitat 2: S'introdueix l'aigua! (A4 vs B5)
+    // Activitat 2: S'introdueix l'aigua! (A4 vs B5/C5)
     if (instructionEl) {
-      instructionEl.innerHTML = '🖌️ <strong>Ubica la gota d’aigua (A4 o B5) i pinta per pensar:</strong>';
+      instructionEl.innerHTML = '🖌️ <strong>Ubica la gota d’aigua (A4, B5 o C5) i pinta per pensar:</strong>';
     }
     if (btnPlaceWater) btnPlaceWater.hidden = false;
     if (btnFire) btnFire.hidden = false;
@@ -2579,7 +2579,7 @@ function renderExercisePanel() {
       </div>
       <div style="margin-top:1.1rem;">
         <button type="button" class="btn btn-primary btn-lg" id="nextFromGuidedExampleBtn" style="width:100%; font-weight:800; font-size:1rem; box-shadow: 0 4px 0 #991b1b, 0 5px 0 #1e293b;">
-          🚀 Continuar al Repte 2.1: Decisió A4 vs B5 ➔
+          🚀 Continuar al Repte 2.1: Decisió A4 vs B5/C5 ➔
         </button>
       </div>
     `;
@@ -2616,16 +2616,16 @@ function renderExercisePanel() {
       </div>
       <div class="field-card">
         <label for="act2CoordInput">2. Coordenada Òptima (Prova 2): En quina posició es cremen MENYS arbres?</label>
-        <span id="act2CoordHint" class="hint">Escriu la coordenada (lletra i número, p. ex. B1..F6) on col·locaries la gota d'aigua.</span>
+        <span id="act2CoordHint" class="hint">Escriu la coordenada (lletra i número, p. ex. C5 o B5) on col·locaries la gota d'aigua per minimitzar danys.</span>
         <div class="table-input-wrapper">
           <input
             type="text"
             id="act2CoordInput"
             class="answer-input"
-            style="width:110px; text-transform:uppercase;"
+            style="width:120px; text-transform:uppercase;"
             required
             pattern="[A-Fa-f][1-6]"
-            placeholder="Ex: B5"
+            placeholder="Ex: C5 o B5"
             value="${saved.coord}"
             aria-describedby="act2CoordHint"
           >
@@ -2634,7 +2634,7 @@ function renderExercisePanel() {
       </div>
       <div class="field-card">
         <label for="act2BurnedInput">3. Quants arbres es cremaran en total en aquesta posició òptima?</label>
-        <span id="act2BurnedHint" class="hint">Compta el foc inicial de B4 més els que es cremen abans que l’aigua els talli el pas.</span>
+        <span id="act2BurnedHint" class="hint">Compta el foc inicial de B4 més els que es cremen abans que l’aigua els talli el pas (7 per a C5, 8 per a B5).</span>
         <div class="table-input-wrapper">
           <input
             type="number"
@@ -2923,8 +2923,10 @@ function handleCheckAnswer(event) {
     state.savedInputs[sc.id] = { hypA4: hypIn.value, coord: coordVal, burned: burnedIn.value };
 
     const okHyp = hypVal === sc.hypothesisA4Burned;
-    const okCoord = coordVal === 'B5';
-    const okBurned = burnedVal === 8;
+    const isC5 = (coordVal === 'C5' && burnedVal === 7);
+    const isB5 = (coordVal === 'B5' && burnedVal === 8);
+    const okCoord = coordVal === 'C5' || coordVal === 'B5';
+    const okBurned = (coordVal === 'C5' ? burnedVal === 7 : (coordVal === 'B5' ? burnedVal === 8 : (burnedVal === 7 || burnedVal === 8)));
 
     hypIn.classList.toggle('correct-answer', okHyp);
     hypIn.classList.toggle('wrong-answer', !okHyp);
@@ -2933,14 +2935,18 @@ function handleCheckAnswer(event) {
     burnedIn.classList.toggle('correct-answer', okBurned);
     burnedIn.classList.toggle('wrong-answer', !okBurned);
 
-    if (okHyp && okCoord && okBurned) {
+    if (okHyp && (isC5 || isB5)) {
       markCompleted(sc.id);
       feedbackBox.className = 'feedback-box success';
-      feedbackBox.innerHTML = `🎉 <strong>Excel·lent anàlisi comparativa!</strong> Has comprovat que a <code>A4</code> es cremen 17 arbres mentre que a <strong>B5</strong> només se’n cremen <strong>8</strong> (salvant-ne 17). Simulació desbloquejada!`;
+      if (isC5) {
+        feedbackBox.innerHTML = `🎉 <strong>Extraordinari! Has trobat la solució més eficient de tot el bosc (C5)!</strong> Has comprovat que a <code>A4</code> es cremen 17 arbres, mentre que a <strong>C5</strong> només se’n cremen <strong>7</strong> (salvant-ne 18 gràcies a la prioritat hidràulica a C2). Simulació desbloquejada!`;
+      } else {
+        feedbackBox.innerHTML = `🎉 <strong>Molt bona estratègia!</strong> Has comprovat que a <code>A4</code> es cremen 17 arbres mentre que a <strong>B5</strong> només se’n cremen <strong>8</strong> (salvant-ne 17). 💡 <em>Pista per a experts: Sabies que situant l’aigua a <strong>C5</strong> només es cremarien <strong>7</strong> arbres?</em> Simulació desbloquejada!`;
+      }
     } else {
       deductScore(3, 'error');
       feedbackBox.className = 'feedback-box error';
-      feedbackBox.innerHTML = `🔍 Revisa les respostes marcades en vermell: a la Prova 1 (aigua a A4) el foc baixa per B5 i crema 17 arbres; a la Prova 2 (aigua a B5) només es cremen els 8 arbres del passadís esquerre-superior (B4, A4..A1, B1, C1 i C2).`;
+      feedbackBox.innerHTML = `🔍 Revisa les respostes marcades en vermell: a la Prova 1 (aigua a A4) el foc crema 17 arbres. A la Prova 2, situant l’aigua a <strong>C5</strong> només es cremen <strong>7</strong> arbres (posició òptima absoluta), o a <strong>B5</strong> se’n cremen <strong>8</strong>.`;
     }
   } else if (sc.type === 'act3_questions') {
     const tIn = document.getElementById('act3TotalInput');
